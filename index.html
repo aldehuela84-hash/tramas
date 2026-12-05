@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="tramas-version" content="1.18">
+<meta name="tramas-version" content="1.19">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tramas · Cuadrante</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%229%22%20fill%3D%22%23262a6e%22/%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%228%22%20height%3D%2234%22%20rx%3D%221.5%22%20fill%3D%22%23ffffff%22/%3E%3Crect%20x%3D%2216%22%20y%3D%223%22%20width%3D%228%22%20height%3D%2234%22%20rx%3D%221.5%22%20fill%3D%22%23ffffff%22/%3E%3Crect%20x%3D%2227%22%20y%3D%223%22%20width%3D%228%22%20height%3D%2234%22%20rx%3D%221.5%22%20fill%3D%22%23ffffff%22/%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2234%22%20height%3D%228%22%20rx%3D%221.5%22%20fill%3D%22%23e0a426%22%20stroke%3D%22%23262a6e%22%20stroke-width%3D%221.2%22/%3E%3Crect%20x%3D%223%22%20y%3D%2216%22%20width%3D%2234%22%20height%3D%228%22%20rx%3D%221.5%22%20fill%3D%22%23e0a426%22%20stroke%3D%22%23262a6e%22%20stroke-width%3D%221.2%22/%3E%3Crect%20x%3D%223%22%20y%3D%2227%22%20width%3D%2234%22%20height%3D%228%22%20rx%3D%221.5%22%20fill%3D%22%23e0a426%22%20stroke%3D%22%23262a6e%22%20stroke-width%3D%221.2%22/%3E%3Crect%20x%3D%225%22%20y%3D%224.4%22%20width%3D%228%22%20height%3D%229.2%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23262a6e%22%20stroke-width%3D%221.2%22/%3E%3Crect%20x%3D%225%22%20y%3D%2226.4%22%20width%3D%228%22%20height%3D%229.2%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23262a6e%22%20stroke-width%3D%221.2%22/%3E%3Crect%20x%3D%2216%22%20y%3D%2215.4%22%20width%3D%228%22%20height%3D%229.2%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23262a6e%22%20stroke-width%3D%221.2%22/%3E%3Crect%20x%3D%2227%22%20y%3D%224.4%22%20width%3D%228%22%20height%3D%229.2%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23262a6e%22%20stroke-width%3D%221.2%22/%3E%3Crect%20x%3D%2227%22%20y%3D%2226.4%22%20width%3D%228%22%20height%3D%229.2%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23262a6e%22%20stroke-width%3D%221.2%22/%3E%3C/svg%3E">
@@ -373,12 +373,20 @@ select{font:inherit;font-size:12px;color:var(--ink);background:var(--bg);border:
   .cell{min-height:56px}
 }
 @media (pointer:coarse){.icon-btn{min-width:44px;min-height:44px}}
+.mob .wrap{max-width:none}
+#gridWrap,#pvWrap{touch-action:pan-x pan-y}
+#gridWrap>table.grid{zoom:var(--zt,1)}
+#pvWrap>.pv{zoom:var(--zp,1)}
+.zoomctl{display:none;align-items:center;gap:4px}
+.mob .zoomctl{display:inline-flex}
+.zoomctl button{min-width:40px;min-height:36px;font:inherit;font-weight:700;font-size:17px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);cursor:pointer}
+.zoomctl span{min-width:44px;text-align:center;font-size:12.5px;color:var(--muted);font-weight:600}
 #fsBtn{color:var(--ink);display:inline-flex;align-items:center;justify-content:center;min-width:38px}
 @media (pointer:coarse){.stepper span[style]{display:none}.stepper button{min-width:46px;min-height:46px}}
 @media (max-width:900px){table.grid{min-width:720px}}
 </style>
 <meta name="theme-color" content="#262a6e">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest?v=19">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 </head>
@@ -389,7 +397,7 @@ select{font:inherit;font-size:12px;color:var(--ink);background:var(--bg);border:
       <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="3" width="8" height="34" rx="1.5" fill="#ffffff"/><rect x="16" y="3" width="8" height="34" rx="1.5" fill="#ffffff"/><rect x="27" y="3" width="8" height="34" rx="1.5" fill="#ffffff"/><rect x="3" y="5" width="34" height="8" rx="1.5" fill="#e0a426" stroke="#262a6e" stroke-width="1.2"/><rect x="3" y="16" width="34" height="8" rx="1.5" fill="#e0a426" stroke="#262a6e" stroke-width="1.2"/><rect x="3" y="27" width="34" height="8" rx="1.5" fill="#e0a426" stroke="#262a6e" stroke-width="1.2"/><rect x="5" y="4.4" width="8" height="9.2" fill="#ffffff" stroke="#262a6e" stroke-width="1.2"/><rect x="5" y="26.4" width="8" height="9.2" fill="#ffffff" stroke="#262a6e" stroke-width="1.2"/><rect x="16" y="15.4" width="8" height="9.2" fill="#ffffff" stroke="#262a6e" stroke-width="1.2"/><rect x="27" y="4.4" width="8" height="9.2" fill="#ffffff" stroke="#262a6e" stroke-width="1.2"/><rect x="27" y="26.4" width="8" height="9.2" fill="#ffffff" stroke="#262a6e" stroke-width="1.2"/></svg>
       <div>
         <div class="wordmark">Tramas</div>
-        <div class="brand-sub">Cuadrante semanal del equipo · <span class="ver">v1.18</span></div>
+        <div class="brand-sub">Cuadrante semanal del equipo · <span class="ver">v1.19</span></div>
       </div>
     </div>
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><a class="btn small" href="Portal%20Tramas.html" style="text-decoration:none;color:var(--ink)">← Portal</a><button class="btn small" id="fsBtn" title="Pantalla completa" aria-label="Pantalla completa" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="save cloudpill" id="cloudPill" type="button" hidden><span class="dot" id="cloudDot"></span><span id="cloudTxt">Nube</span></button><div class="save"><span class="dot" id="saveDot"></span><span id="saveTxt">Cargando…</span></div></div>
@@ -427,7 +435,7 @@ select{font:inherit;font-size:12px;color:var(--ink);background:var(--bg);border:
   <section class="card">
     <div class="card-h">
       <h2>Turnos de la semana <span class="wkbadge" id="wkBadge">Semana A</span></h2>
-      <div class="card-tools"><div class="seg" role="group" aria-label="Vista"><button type="button" id="vTabla" aria-pressed="true">Tabla</button><button type="button" id="vPortal" aria-pressed="false">Vista portal</button></div><button class="btn small" id="clearW">Vaciar semana</button></div>
+      <div class="card-tools"><div class="seg" role="group" aria-label="Vista"><button type="button" id="vTabla" aria-pressed="true">Tabla</button><button type="button" id="vPortal" aria-pressed="false">Vista portal</button></div><span class="zoomctl" id="zoomCtl"><button type="button" id="zMinus" aria-label="Achicar">−</button><span id="zPct" class="num">100 %</span><button type="button" id="zPlus" aria-label="Agrandar">+</button></span><button class="btn small" id="clearW">Vaciar semana</button></div>
     </div>
     <div class="legend2"><span><i class="lg man"></i>Mañana</span><span><i class="lg tar"></i>Tarde</span><span><i class="lg esp"></i>12 – 20</span><span><i class="lg libre"></i>Libre</span><span><i class="lg baja"></i>Baja</span><span><i class="lg vac"></i>Vacaciones</span><span><i class="lg fest"></i>Festivo</span><span class="hint">Toca una casilla o una barra para cambiar el horario. Ej.: <b>10-15:30</b> o partido <b>10-14 / 17-21</b></span></div>
     <details class="reglas" id="reglasBox"><summary id="reglasSum">Reglas de horas de esta semana</summary><div id="reglasBody"></div></details>
@@ -489,7 +497,7 @@ select{font:inherit;font-size:12px;color:var(--ink);background:var(--bg);border:
           <label for="cApp">Dirección de la app del móvil</label><input type="text" id="cApp" autocomplete="off">
           <div class="btnrow"><button class="btn small" id="cLink" type="button">Copiar enlace para el móvil</button><button class="btn small" id="cOff" type="button">Desconectar</button></div>
         </div>
-        <p class="note">Tramas · Cuadrante, versión <b>1.18</b></p>
+        <p class="note">Tramas · Cuadrante, versión <b>1.19</b></p>
       </div>
     </div>
   </details>
@@ -1664,6 +1672,47 @@ function cloudBoot(){
   renderCloudSettings();
   if(cloudOn()){cloudStatus('busy','Conectando…');cloudSync(false);if(fresh)toast('Conectado con la nube')}
   else if(MOBILE){const b=$('verdict');b.className='verdict';b.textContent='Para empezar, abre en este móvil el enlace que te envió el ordenador (menú Ajustes › Nube del cuadrante del PC).'}
+}
+
+/* ---------- pellizcar para agrandar/achicar (tabla y vista portal, cada una con su tamaño) ---------- */
+const ZOOM={gridWrap:{v:'--zt',k:'tramas:zoomTabla'},pvWrap:{v:'--zp',k:'tramas:zoomPortal'}};
+let pinchEnd=0;
+function zGet(id){let z=1;try{z=parseFloat(localStorage.getItem(ZOOM[id].k))||1}catch(e){}return Math.min(1.8,Math.max(.5,z))}
+function zSet(id,z){z=Math.round(Math.min(1.8,Math.max(.5,z))*100)/100;$(id).style.setProperty(ZOOM[id].v,z);try{localStorage.setItem(ZOOM[id].k,z)}catch(e){}zShow()}
+function zActive(){return $('pvWrap').hidden?'gridWrap':'pvWrap'}
+function zShow(){$('zPct').textContent=Math.round(zGet(zActive())*100)+' %'}
+for(const id of Object.keys(ZOOM)){
+  const el=$(id);el.style.setProperty(ZOOM[id].v,zGet(id));
+  let d0=0,z0=1;
+  const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+  el.addEventListener('touchstart',e=>{if(e.touches.length===2){d0=dist(e.touches);z0=zGet(id)}},{passive:true});
+  el.addEventListener('touchmove',e=>{if(e.touches.length===2&&d0){e.preventDefault();e.stopPropagation();zSet(id,z0*dist(e.touches)/d0)}},{passive:false});
+  el.addEventListener('touchend',e=>{if(d0&&e.touches.length<2){d0=0;pinchEnd=Date.now()}});
+  el.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();zSet(id,zGet(id)*(e.deltaY<0?1.08:1/1.08))}},{passive:false});
+  el.addEventListener('click',e=>{if(Date.now()-pinchEnd<450){e.preventDefault();e.stopPropagation()}},true);
+}
+$('zMinus').addEventListener('click',()=>zSet(zActive(),zGet(zActive())-.1));
+$('zPlus').addEventListener('click',()=>zSet(zActive(),zGet(zActive())+.1));
+$('vTabla').addEventListener('click',()=>setTimeout(zShow));$('vPortal').addEventListener('click',()=>setTimeout(zShow));
+zShow();
+
+/* ---------- botón «atrás» de Android: cierra ventanas en vez de salir de la app ---------- */
+function atrasCierra(){
+  for(const id of ['editor','fixEd','sendDlg','portalDlg']){if(!$(id).hidden){if(id==='editor')closeEditor();else $(id).hidden=true;return true}}
+  if(!$('autoPanel').hidden){$('autoPanel').hidden=true;return true}
+  const st=$('settings');if(st.open){st.open=false;window.scrollTo({top:0,behavior:'smooth'});return true}
+  if(window.scrollY>200){window.scrollTo({top:0,behavior:'smooth'});return true}
+  return false;
+}
+if(MOBILE){
+  let salir=false,salirT=null;
+  history.replaceState({tr:0},'');history.pushState({tr:1},'');
+  addEventListener('popstate',()=>{
+    if(atrasCierra()){history.pushState({tr:1},'');return}
+    if(salir)return;
+    salir=true;toast('Pulsa otra vez atrás para salir');
+    clearTimeout(salirT);salirT=setTimeout(()=>{salir=false;history.pushState({tr:1},'')},2600);
+  });
 }
 
 /* ---------- arranque ---------- */
